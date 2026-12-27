@@ -7,9 +7,9 @@
   const pied = document.querySelector('.bas');
   const doigts = document.querySelector('.doigts');
   // Repères dans la photo, en part de sa largeur (à refaire si la photo change)
-  const LIGNE = 0.8604;                // hauteur du bord où se posent les mains
-  const MAINS = (491 - 100) / 812;       // milieu entre les deux mains
-  const TETE = 20 / 812;                 // haut des cheveux
+  const LIGNE = 0.7951;                // hauteur du bord où se posent les mains
+  const MAINS = 636.5 / 1318;       // milieu entre les deux mains
+  const TETE = 28 / 1318;                 // haut des cheveux
 
   /* ---------- Le nom se redessine pour chaque écran ----------
      La police Anybody va de très étroite (50) à très large (150).
@@ -46,9 +46,9 @@
     const marge = parseFloat(getComputedStyle(pied).paddingLeft);
     const libre = H - barre - pied.offsetHeight;
     const dispo = L - marge * 2;
-    const cible = Math.min(libre * 0.34, L * 0.62);
+    const cible = Math.min(libre * 0.215, L * 0.4);
     const h2 = remplir(bas, dispo, cible);
-    const y2 = H - pied.offsetHeight - h2 - libre * 0.035;
+    const y2 = H - pied.offsetHeight - h2 - libre * 0.15;
     const bord = y2 - h2 / 0.72 * 0.033;   // le vrai haut des lettres
     // YOMZAK en contour : d'un bord à l'autre, de la barre jusqu'à BIBAYÉ
     const trait = Math.max(1.5, Math.min(L * 0.0024, 4));
@@ -67,11 +67,11 @@
     const x = b.left - accueil.getBoundingClientRect().left + b.width * 0.47;
     // Sa tête monte dans YOMZAK
     const teteY = y1 + h1 * (L < 780 ? 0.36 : 0.12);
-    const larg = Math.min((bord - teteY) / (LIGNE - TETE), L * 1.25);
+    const larg = Math.min((bord - teteY) / (LIGNE - TETE), L * 1.35);
     photo.style.width = doigts.style.width = larg + 'px';
     photo.style.left = doigts.style.left = x - larg * MAINS + 'px';
     photo.style.top = bord - larg * LIGNE + 'px';
-    doigts.style.top = bord - larg * 6 / 1218 + 'px';   // 6 px de recouvrement : pas de couture
+    doigts.style.top = bord - larg * 6 / 1318 + 'px';   // 6 px de recouvrement : pas de couture
   }
   new ResizeObserver(composer).observe(accueil);
   new ResizeObserver(composer).observe(pied);
